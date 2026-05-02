@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SkyLine AMS — Passenger Booking</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy:#0a0f2c; --deep:#060b1f;
+      --accent:#00c6ff; --gold:#f5a623;
+      --glass:rgba(255,255,255,0.05);
+      --border:rgba(0,198,255,0.2);
+      --text:#e8eaf6; --muted:#7986cb;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--deep);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;
+      background-image:radial-gradient(ellipse at 15% 40%,rgba(0,198,255,0.07) 0%,transparent 60%),radial-gradient(ellipse at 85% 60%,rgba(245,166,35,0.05) 0%,transparent 60%);}
+    .navbar-custom{background:rgba(6,11,31,0.95);border-bottom:1px solid var(--border);padding:0.8rem 2rem;backdrop-filter:blur(10px);position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;}
+    .brand{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:3px;color:var(--accent);text-decoration:none;}
+    .brand span{color:var(--gold);}
+    .nav-links a{color:var(--muted);text-decoration:none;margin-left:1.5rem;font-size:0.85rem;font-weight:500;letter-spacing:1px;text-transform:uppercase;transition:color 0.3s;padding:0.3rem 0;border-bottom:2px solid transparent;}
+    .nav-links a:hover,.nav-links a.active{color:var(--accent);border-bottom-color:var(--accent);}
+    .page-header{padding:2.5rem 2rem 1.5rem;border-bottom:1px solid var(--border);background:linear-gradient(135deg,rgba(245,166,35,0.05) 0%,transparent 60%);}
+    .page-header h2{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:4px;color:#fff;}
+    .page-header h2 span{color:var(--gold);}
+    .page-header p{color:var(--muted);font-size:0.85rem;letter-spacing:1.5px;text-transform:uppercase;}
+    .glass-card{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:1.8rem;backdrop-filter:blur(10px);}
+    .form-label{color:var(--muted);font-size:0.78rem;text-transform:uppercase;letter-spacing:1.5px;font-weight:600;margin-bottom:0.4rem;}
+    .form-control,.form-select{background:rgba(255,255,255,0.06)!important;border:1px solid var(--border)!important;color:var(--text)!important;border-radius:10px!important;padding:0.7rem 1rem;font-family:'DM Sans',sans-serif;transition:border-color 0.3s,box-shadow 0.3s;}
+    .form-control:focus,.form-select:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px rgba(0,198,255,0.1)!important;outline:none!important;}
+    .form-control::placeholder{color:var(--muted)!important;}
+    .form-select option{background:#0a0f2c;color:var(--text);}
+    .btn-gold{background:linear-gradient(135deg,var(--gold),#ff6b35);border:none;color:#fff;font-weight:600;padding:0.7rem 2rem;border-radius:10px;letter-spacing:1px;text-transform:uppercase;font-size:0.85rem;transition:all 0.3s;cursor:pointer;width:100%;}
+    .btn-gold:hover{opacity:0.88;transform:translateY(-1px);box-shadow:0 8px 20px rgba(245,166,35,0.3);}
+    .section-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:3px;color:var(--gold);margin-bottom:1rem;display:flex;align-items:center;gap:0.7rem;}
+    .section-title::after{content:'';flex:1;height:1px;background:var(--border);}
+    .glass-table{background:var(--glass);border:1px solid var(--border);border-radius:16px;overflow:hidden;backdrop-filter:blur(10px);}
+    .glass-table table{margin:0;}
+    .glass-table thead th{background:rgba(245,166,35,0.08);color:var(--gold);font-size:0.75rem;text-transform:uppercase;letter-spacing:2px;border-bottom:1px solid var(--border);padding:1rem 1.2rem;font-weight:600;}
+    .glass-table tbody td{color:var(--text);border-bottom:1px solid rgba(255,255,255,0.04);padding:0.9rem 1.2rem;font-size:0.88rem;vertical-align:middle;}
+    .glass-table tbody tr:last-child td{border-bottom:none;}
+    .glass-table tbody tr:hover td{background:rgba(245,166,35,0.04);}
+    .seat-badge{padding:0.25rem 0.8rem;border-radius:20px;font-size:0.72rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;}
+    .seat-economy{background:rgba(0,198,255,0.15);color:var(--accent);}
+    .seat-business{background:rgba(245,166,35,0.15);color:var(--gold);}
+    .seat-first{background:rgba(206,147,216,0.15);color:#ce93d8;}
+    .action-btn{background:transparent;border:none;padding:0.3rem 0.5rem;border-radius:6px;cursor:pointer;transition:all 0.2s;font-size:0.85rem;}
+    .action-btn.del{color:#ff5252;}.action-btn.del:hover{background:rgba(255,82,82,0.1);}
+    .ticket-preview{background:linear-gradient(135deg,rgba(0,198,255,0.1),rgba(245,166,35,0.05));border:1px dashed var(--border);border-radius:14px;padding:1.4rem;display:none;}
+    .ticket-preview.show{display:block;}
+    .ticket-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem;padding-bottom:0.6rem;border-bottom:1px dashed rgba(255,255,255,0.07);}
+    .ticket-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+    .ticket-key{color:var(--muted);font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;}
+    .ticket-val{color:#fff;font-weight:600;font-size:0.9rem;}
+    footer{text-align:center;padding:2rem;color:var(--muted);font-size:0.78rem;letter-spacing:1px;border-top:1px solid var(--border);margin-top:3rem;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+    .fade-up{animation:fadeUp 0.5s ease forwards;}
+    .booking-id{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:3px;color:var(--accent);}
+  </style>
+</head>
+<body>
+
+<nav class="navbar-custom">
+  <a href="index.html" class="brand">Sky<span>Line</span> AMS</a>
+  <div class="nav-links">
+    <a href="index.html"><i class="fas fa-chart-pie me-1"></i>Dashboard</a>
+    <a href="flights.html"><i class="fas fa-plane me-1"></i>Flights</a>
+    <a href="booking.html" class="active"><i class="fas fa-ticket-alt me-1"></i>Booking</a>
+    <a href="cancellation.html"><i class="fas fa-ban me-1"></i>Cancellation</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container-fluid px-4">
+    <h2>Passenger <span>Booking</span></h2>
+    <p>Assign passengers to available flights</p>
+  </div>
+</div>
+
+<div class="container-fluid px-4 py-4">
+  <div class="row g-4">
+
+    <!-- BOOKING FORM -->
+    <div class="col-lg-4">
+      <div class="section-title"><i class="fas fa-user-plus"></i> New Booking</div>
+      <div class="glass-card mb-4">
+        <div class="mb-3">
+          <label class="form-label">Passenger Name</label>
+          <input type="text" class="form-control" id="pName" placeholder="Full name">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Passport / ID No.</label>
+          <input type="text" class="form-control" id="pPassport" placeholder="e.g. AA1234567">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-control" id="pEmail" placeholder="email@example.com">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Phone</label>
+          <input type="text" class="form-control" id="pPhone" placeholder="+92-300-0000000">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Select Flight</label>
+          <select class="form-select" id="pFlight">
+            <option value="">-- Choose Flight --</option>
+            <option value="SL-101 | LHR → JFK | 06:30">SL-101 | LHR → JFK | 06:30</option>
+            <option value="SL-205 | DXB → KHI | 09:15">SL-205 | DXB → KHI | 09:15</option>
+            <option value="SL-312 | ISB → IST | 11:00">SL-312 | ISB → IST | 11:00</option>
+            <option value="SL-418 | KHI → LHR | 14:45">SL-418 | KHI → LHR | 14:45</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Seat Class</label>
+          <select class="form-select" id="pClass">
+            <option value="Economy">Economy</option>
+            <option value="Business">Business</option>
+            <option value="First Class">First Class</option>
+          </select>
+        </div>
+        <div class="mb-4">
+          <label class="form-label">Seat Number</label>
+          <input type="text" class="form-control" id="pSeat" placeholder="e.g. 14A">
+        </div>
+        <button class="btn-gold" onclick="bookPassenger()"><i class="fas fa-ticket-alt me-2"></i>Confirm Booking</button>
+      </div>
+
+      <!-- TICKET PREVIEW -->
+      <div class="ticket-preview" id="ticketPreview">
+        <div style="text-align:center;margin-bottom:1rem;">
+          <i class="fas fa-plane" style="color:var(--accent);font-size:1.5rem;"></i>
+          <div style="font-family:'Bebas Neue',sans-serif;letter-spacing:3px;color:#fff;font-size:1.1rem;margin-top:0.3rem;">BOARDING PASS</div>
+        </div>
+        <div class="ticket-row"><span class="ticket-key">Booking ID</span><span class="ticket-val booking-id" id="tId"></span></div>
+        <div class="ticket-row"><span class="ticket-key">Passenger</span><span class="ticket-val" id="tName"></span></div>
+        <div class="ticket-row"><span class="ticket-key">Flight</span><span class="ticket-val" id="tFlight"></span></div>
+        <div class="ticket-row"><span class="ticket-key">Class</span><span class="ticket-val" id="tClass"></span></div>
+        <div class="ticket-row"><span class="ticket-key">Seat</span><span class="ticket-val" id="tSeat"></span></div>
+      </div>
+    </div>
+
+    <!-- BOOKINGS TABLE -->
+    <div class="col-lg-8">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="section-title mb-0"><i class="fas fa-list-alt"></i> All Bookings</div>
+        <span style="color:var(--muted);font-size:0.8rem;" id="totalBookings">Total: 0</span>
+      </div>
+
+      <div class="glass-table fade-up">
+        <table class="table table-borderless mb-0">
+          <thead>
+            <tr>
+              <th>Booking ID</th>
+              <th>Passenger</th>
+              <th>Passport</th>
+              <th>Flight</th>
+              <th>Class</th>
+              <th>Seat</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="bookingTableBody">
+            <tr><td colspan="7" class="text-center py-4" style="color:var(--muted)">No bookings yet. Add your first booking!</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- STATS ROW -->
+      <div class="row g-3 mt-2">
+        <div class="col-4">
+          <div class="glass-card text-center py-3">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--accent)" id="econCount">0</div>
+            <div style="color:var(--muted);font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;">Economy</div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="glass-card text-center py-3">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gold)" id="bizCount">0</div>
+            <div style="color:var(--muted);font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;">Business</div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="glass-card text-center py-3">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#ce93d8" id="firstCount">0</div>
+            <div style="color:var(--muted);font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;">First Class</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>&copy; 2026 SkyLine Airline Management System &nbsp;|&nbsp; Cloud Computing COMP-463</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+let bookings = [
+  { id:'BK-0001', name:'Ahmed Raza', passport:'PA9876543', flight:'SL-101 | LHR → JFK | 06:30', cls:'Business', seat:'3C' },
+  { id:'BK-0002', name:'Sara Malik', passport:'PB1234567', flight:'SL-205 | DXB → KHI | 09:15', cls:'Economy', seat:'22F' },
+  { id:'BK-0003', name:'James Carter', passport:'US7654321', flight:'SL-418 | KHI → LHR | 14:45', cls:'First Class', seat:'1A' },
+];
+
+function seatClass(c){
+  if(c==='Business') return 'seat-business';
+  if(c==='First Class') return 'seat-first';
+  return 'seat-economy';
+}
+
+function renderBookings(){
+  const tb = document.getElementById('bookingTableBody');
+  if(bookings.length===0){
+    tb.innerHTML=`<tr><td colspan="7" class="text-center py-4" style="color:var(--muted)">No bookings yet. Add your first booking!</td></tr>`;
+  } else {
+    tb.innerHTML = bookings.map((b,i)=>`<tr>
+      <td><span class="booking-id">${b.id}</span></td>
+      <td><strong>${b.name}</strong></td>
+      <td style="color:var(--muted);font-size:0.82rem">${b.passport}</td>
+      <td style="font-size:0.82rem">${b.flight}</td>
+      <td><span class="seat-badge ${seatClass(b.cls)}">${b.cls}</span></td>
+      <td><strong style="color:var(--accent)">${b.seat}</strong></td>
+      <td><button class="action-btn del" onclick="cancelBooking(${i})" title="Cancel"><i class="fas fa-times-circle"></i></button></td>
+    </tr>`).join('');
+  }
+  document.getElementById('totalBookings').textContent = `Total: ${bookings.length}`;
+  document.getElementById('econCount').textContent = bookings.filter(b=>b.cls==='Economy').length;
+  document.getElementById('bizCount').textContent = bookings.filter(b=>b.cls==='Business').length;
+  document.getElementById('firstCount').textContent = bookings.filter(b=>b.cls==='First Class').length;
+}
+
+function bookPassenger(){
+  const name = document.getElementById('pName').value.trim();
+  const passport = document.getElementById('pPassport').value.trim();
+  const email = document.getElementById('pEmail').value.trim();
+  const flight = document.getElementById('pFlight').value;
+  const cls = document.getElementById('pClass').value;
+  const seat = document.getElementById('pSeat').value.trim();
+  if(!name||!passport||!flight||!seat){ alert('Please fill all required fields'); return; }
+  const id = 'BK-' + String(bookings.length+1).padStart(4,'0');
+  bookings.push({ id, name, passport, flight, cls, seat });
+  // Show ticket preview
+  document.getElementById('tId').textContent = id;
+  document.getElementById('tName').textContent = name;
+  document.getElementById('tFlight').textContent = flight.split('|')[0].trim();
+  document.getElementById('tClass').textContent = cls;
+  document.getElementById('tSeat').textContent = seat;
+  document.getElementById('ticketPreview').classList.add('show');
+  ['pName','pPassport','pEmail','pPhone','pSeat'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('pFlight').value='';
+  renderBookings();
+}
+
+function cancelBooking(i){
+  if(confirm('Remove this booking?')){ bookings.splice(i,1); renderBookings(); }
+}
+
+renderBookings();
+</script>
+</body>
+</html>
